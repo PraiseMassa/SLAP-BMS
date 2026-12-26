@@ -1,56 +1,130 @@
-# Welcome to your Expo app 👋
+# SLAP-BMS
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+### Secure Lightweight Authentication Protocol for Building Management Systems
 
-## Get started
+SLAP-BMS is an IoT-based Building Management System project focused on improving the security of communication between resource-constrained IoT devices, gateways and cloud servers.
 
-1. Install dependencies
+The project explores a lightweight authentication protocol designed to protect IoT devices in smart building environments.
 
-   ```bash
-   npm install
-   ```
+## Project Overview
 
-2. Start the app
+Building Management Systems increasingly rely on IoT devices such as temperature sensors, motion detectors and smoke detectors. However, these connected devices can be vulnerable to unauthorised access, replay attacks and other security threats.
 
-   ```bash
-   npx expo start
-   ```
+SLAP-BMS aims to address these challenges through a lightweight authentication protocol and a mobile application for monitoring and managing building devices.
 
-In the output, you'll find options to open the app in a
+## System Architecture
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+The proposed architecture consists of three main entities:
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- **Device (D):** IoT devices and sensors responsible for collecting building data.
+- **Gateway (G):** Acts as an intermediary between IoT devices and the authentication server.
+- **Server (S):** Responsible for device authentication, credential management and security verification.
 
-## Get a fresh project
+The mobile application provides an interface for monitoring devices, viewing authentication activity and inspecting security logs.
 
-When you're ready, run:
+## Mobile Application Features
+
+The current application prototype includes:
+
+- **Welcome and Account Screens:** User registration and login interfaces.
+- **Dashboard:** Overview of building status and system activity.
+- **Device Management:** View and manage registered IoT devices.
+- **Authentication:** Interactive demonstration of the SLAP-BMS authentication process.
+- **Security Logs:** View and filter security-related activity.
+- **Results:** Display authentication outcomes and protocol message information.
+
+## Technologies
+
+| Technology   | Purpose                             |
+| ------------ | ----------------------------------- |
+| React Native | Mobile application development      |
+| Expo         | Development and testing environment |
+| TypeScript   | Application programming             |
+| Expo Router  | Screen navigation                   |
+| AsyncStorage | Local application data storage      |
+| Git & GitHub | Version control                     |
+
+## Proposed Hardware Prototype
+
+The planned physical demonstration will use a miniature two-storey smart building.
+
+The initial hardware configuration includes:
+
+- ESP32 Wi-Fi development board.
+- DHT22 temperature and humidity sensor.
+- HC-SR501 motion sensor.
+- MQ-2 smoke and gas sensor.
+- Windows computer acting as the initial gateway and authentication server.
+
+One ESP32 will initially control multiple sensors, with each sensor representing a separate monitoring channel.
+
+## Project Development Status
+
+The mobile application currently contains a functional interface and simulated authentication demonstration.
+
+The following stages are planned:
+
+- [x] Mobile application interface development.
+- [x] Dashboard and device management screens.
+- [x] Authentication demonstration interface.
+- [x] Security logs and results screens.
+- [ ] Finalise formal protocol verification using AVISPA/SPAN.
+- [ ] Develop the physical ESP32 sensor prototype.
+- [ ] Implement gateway and authentication server communication.
+- [ ] Integrate the mobile application with real authentication results.
+- [ ] Conduct physical authentication and security tests.
+
+**Note:** The current mobile application prototype does not yet perform live authentication with physical IoT hardware. Hardware integration and real protocol execution are planned development stages.
+
+## Getting Started
+
+### Prerequisites
+
+Install the following:
+
+- Node.js
+- npm
+- Visual Studio Code
+- Expo Go on a compatible mobile device
+
+### Installation
+
+Clone the repository:
 
 ```bash
-npm run reset-project
+git clone https://github.com/YOUR-USERNAME/SLAP-BMS.git
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Navigate into the project directory:
 
-### Other setup steps
+```bash
+cd SLAP-BMS
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Install dependencies:
 
-## Learn more
+```bash
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Start the Expo development server:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npx expo start
+```
 
-## Join the community
+Scan the QR code using Expo Go to open the application on your mobile device.
 
-Join our community of developers creating universal apps.
+## Research Project
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+SLAP-BMS is developed as part of an academic research project focusing on lightweight authentication and security in Internet of Things (IoT) environments, using Building Management Systems as its case study.
+
+## Author
+
+**Praise Massa N.**
+
+GitHub: [PraiseMassa](https://github.com/PraiseMassa)
+
+---
+
+_SLAP-BMS – Securing IoT Communication in Smart Building Environments._

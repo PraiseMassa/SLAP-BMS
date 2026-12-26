@@ -1,98 +1,218 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { router } from "expo-router";
+import { useEffect, useState } from "react";
+import {
+  ActivityIndicator,
+  Pressable,
+  SafeAreaView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+export default function WelcomeScreen() {
+  const [checking, setChecking] = useState(true);
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
+  useEffect(() => {
+    const checkRegistration = async () => {
+      try {
+        const registered = await AsyncStorage.getItem("slap_user_registered");
+
+        if (registered === "true") {
+          router.replace("/login");
+        }
+      } catch {
+        // If storage cannot be read, keep the welcome page visible.
+      } finally {
+        setChecking(false);
+      }
+    };
+
+    checkRegistration();
+  }, []);
+
+  if (checking) {
     return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
+      <SafeAreaView style={styles.container}>
+        <ActivityIndicator size="large" color="#173B68" />
+      </SafeAreaView>
     );
   }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="dark-content" />
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+      <View style={styles.content}>
+        <View style={styles.logoContainer}>
+          <Text style={styles.logo}>SLAP</Text>
+          <Text style={styles.logoSubtitle}>BMS SECURITY SYSTEM</Text>
+        </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <View style={styles.hero}>
+          <View style={styles.iconCircle}>
+            <Text style={styles.shield}>🛡️</Text>
+          </View>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+          <Text style={styles.title}>
+            Secure Your Building.
+            {"\n"}
+            Protect Your Devices.
+          </Text>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+          <Text style={styles.description}>
+            A lightweight authentication demonstration for secure Building
+            Management Systems and IoT device communication.
+          </Text>
+        </View>
+
+        <View style={styles.infoCard}>
+          <Text style={styles.infoTitle}>Welcome to SLAP-BMS</Text>
+          <Text style={styles.infoText}>
+            Explore device authentication, gateway communication, security
+            monitoring and protocol verification through an interactive demo.
+          </Text>
+        </View>
+
+        <Pressable
+          style={styles.button}
+          onPress={() => router.push("/create-account")}
+        >
+          <Text style={styles.buttonText}>Create Account</Text>
+          <Text style={styles.arrow}>→</Text>
+        </Pressable>
+
+        <Pressable
+          style={styles.signInLink}
+          onPress={() => router.push("/login")}
+        >
+          <Text style={styles.signInText}>
+            Already have an account?{" "}
+            <Text style={styles.signInHighlight}>Sign In</Text>
+          </Text>
+        </Pressable>
+
+        <Text style={styles.footer}>SLAP-BMS · Research Demonstration</Text>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundColor: "#F5F7FB",
+    justifyContent: "center",
   },
-  safeArea: {
+  content: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    paddingHorizontal: 26,
+    paddingTop: 35,
+    paddingBottom: 20,
+    justifyContent: "space-between",
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+  logoContainer: {
+    alignItems: "center",
+  },
+  logo: {
+    fontSize: 36,
+    fontWeight: "800",
+    color: "#173B68",
+    letterSpacing: 3,
+  },
+  logoSubtitle: {
+    fontSize: 10,
+    fontWeight: "700",
+    color: "#718096",
+    letterSpacing: 2,
+    marginTop: 3,
+  },
+  hero: {
+    alignItems: "center",
+    marginVertical: 20,
+  },
+  iconCircle: {
+    width: 110,
+    height: 110,
+    borderRadius: 55,
+    backgroundColor: "#E4EDFA",
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 28,
+  },
+  shield: {
+    fontSize: 52,
   },
   title: {
-    textAlign: 'center',
+    fontSize: 29,
+    fontWeight: "800",
+    color: "#172B4D",
+    textAlign: "center",
+    lineHeight: 38,
   },
-  code: {
-    textTransform: 'uppercase',
+  description: {
+    fontSize: 15,
+    color: "#718096",
+    textAlign: "center",
+    lineHeight: 24,
+    marginTop: 16,
+    paddingHorizontal: 5,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  infoCard: {
+    backgroundColor: "#FFFFFF",
+    padding: 20,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: "#E7ECF3",
+    marginBottom: 22,
+  },
+  infoTitle: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: "#173B68",
+    marginBottom: 8,
+  },
+  infoText: {
+    fontSize: 13,
+    color: "#718096",
+    lineHeight: 21,
+  },
+  button: {
+    backgroundColor: "#173B68",
+    paddingVertical: 18,
+    paddingHorizontal: 22,
+    borderRadius: 14,
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  buttonText: {
+    color: "#FFFFFF",
+    fontSize: 16,
+    fontWeight: "700",
+  },
+  arrow: {
+    color: "#FFFFFF",
+    fontSize: 22,
+    marginLeft: 12,
+  },
+  signInLink: {
+    alignItems: "center",
+    marginTop: 18,
+  },
+  signInText: {
+    fontSize: 13,
+    color: "#718096",
+  },
+  signInHighlight: {
+    color: "#173B68",
+    fontWeight: "800",
+  },
+  footer: {
+    textAlign: "center",
+    color: "#9AA5B5",
+    fontSize: 11,
+    marginTop: 20,
   },
 });
